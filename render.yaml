@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: open-webui
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: HF_HUB_OFFLINE
+        value: "1"
+    disk:
+      name: data
+      mountPath: /app/backend/data
+      sizeGB: 1
